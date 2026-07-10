@@ -1,0 +1,152 @@
+<!-- Clone by @WusThanhDieu -->
+<!DOCTYPE html>
+<html lang="en" class="dark">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>love you</title>
+        <link
+            href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/static/css/app.css" />
+    </head>
+    <body class="font-sans antialiased">
+        <audio
+            id="background-music"
+            preload="auto"
+            playsinline
+            webkit-playsinline
+        >
+            <source src="/static/music/background.mp3" type="audio/mpeg" />
+            Your browser does not support the audio element.
+        </audio>
+        <div
+            id="app"
+            data-page='{
+        "component": "views/home",
+        "props": {
+          "errors": {},
+          "name": "Github NguyenQuocViet",
+          "quote": {
+            "message": "",
+            "author": ""
+          },
+          "auth": {
+            "user": null
+          },
+          "ziggy": {
+            "port": null,
+            "defaults": [],
+            "routes": {
+              "home": {
+                "uri": "/",
+                "methods": ["GET", "HEAD"]
+              },
+              "show-create-form": {
+                "uri": "create-message/{id?}",
+                "methods": ["GET", "HEAD"],
+                "parameters": ["id"]
+              },
+              "create-form": {
+                "uri": "create-message",
+                "methods": ["POST"]
+              },
+              "login": {
+                "uri": "login",
+                "methods": ["GET", "HEAD"]
+              },
+              "logout": {
+                "uri": "logout",
+                "methods": ["POST"]
+              },
+              "storage.local": {
+                "uri": "storage/{path}",
+                "methods": ["GET", "HEAD"],
+                "wheres": {
+                  "path": ".*"
+                },
+                "parameters": ["path"]
+              }
+            },
+            "location": ""
+          },
+          "message": "",
+          "client": {
+            "fontName": "Mali",
+            "color": "#ff0019",
+            "messages": [
+         "Chúc mừng sinh nhật em iu",
+         "Chúc em một đời an nhiên",
+         "Có tất cả trừ vất vả"
+            ],
+            "music": "//https://files.catbox.moe/d06oeq.mp3"
+          },
+          "clientId": "/"
+        },
+        "url": "/",
+        "version": "",
+        "clearHistory": false,
+        "encryptHistory": false
+      }
+      '
+        ></div>
+        <script type="module" src="/static/js/app.js"></script>
+        <script type="module" src="/static/js/home.js"></script>
+        <script type="module" src="/static/js/audio.js"></script>
+
+        <a href="demnguoc.html" id="countdown-link" class="glass-btn">Mở quà ngày</a>
+        
+        <style>
+            .glass-btn {
+                position: fixed;
+                bottom: -60px; /* Bắt đầu ẩn ở dưới */
+                left: 50%;
+                transform: translateX(-50%);
+                padding: 12px 35px;
+                background: linear-gradient(45deg, #ff416c, #ff4b2b);
+                border: 2px solid rgba(255, 255, 255, 0.5);
+                border-radius: 30px;
+                color: #fff;
+                font-size: 18px;
+                font-family: 'Mali', sans-serif, system-ui;
+                font-weight: 700;
+                text-decoration: none;
+                z-index: 9999;
+                box-shadow: 0 4px 15px rgba(255, 75, 43, 0.5);
+                transition: bottom 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+                opacity: 0;
+            }
+            .glass-btn:hover {
+                background: linear-gradient(45deg, #ff4b2b, #ff416c);
+                box-shadow: 0 6px 25px rgba(255, 75, 43, 0.8);
+            }
+            .glass-btn.show {
+                bottom: 30px;
+                opacity: 1;
+                animation: pulse-animation 1.5s infinite ease-in-out;
+            }
+
+            @keyframes pulse-animation {
+                0% {
+                    transform: translateX(-50%) scale(1);
+                }
+                50% {
+                    transform: translateX(-50%) scale(1.15);
+                }
+                100% {
+                    transform: translateX(-50%) scale(1);
+                }
+            }
+        </style>
+        
+        <script>
+            setTimeout(() => {
+                const btn = document.getElementById('countdown-link');
+                if (btn) {
+                    btn.classList.add('show');
+                }
+            }, 10000);
+        </script>
+    </body>
+</html>
